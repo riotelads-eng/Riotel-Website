@@ -198,7 +198,7 @@ privacy = "".join([
     sec("Your Rights and Choices", "Depending on your jurisdiction, you may have the right to:",
         ["Access the data we hold about you", "Request correction or deletion of your data",
          "Opt-out of marketing communications", "Withdraw consent at any time (where applicable)"],
-        "To exercise any of these rights, please contact us at support@riotel.in.", num=6),
+        "To exercise any of these rights, please contact us at info@riotel.in.", num=6),
     sec("Data Security", "We implement appropriate technical and organizational measures to protect your data, including:",
         ["SSL encryption", "Regular security audits"],
         "However, no method of transmission or storage is 100% secure.", num=7),
@@ -209,7 +209,7 @@ privacy = "".join([
     sec("Changes to This Policy", "We may update this Privacy Policy from time to time. "
         "Changes will be posted on this page with an updated effective date.", num=10),
     sec("Contact Us", "If you have any questions or concerns about this Privacy Policy, please contact us at:",
-        ("addr", 'Website: <a href="https://www.riotel.in">www.riotel.in</a><br>Email: <a href="mailto:support@riotel.in">support@riotel.in</a><br>'
+        ("addr", 'Website: <a href="https://www.riotel.in">www.riotel.in</a><br>Email: <a href="mailto:info@riotel.in">info@riotel.in</a><br>'
                  'Phone: <a href="tel:+918929224422">+91 89292 24422</a><br>'
                  "Address: D47, Sector-80, Noida, Gautam Buddha Nagar, Uttar Pradesh (201305)"), num=11),
 ])
