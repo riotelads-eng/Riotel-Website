@@ -243,6 +243,7 @@ function policy(file, urlPath) {
        .replace(/(href|src)="(favicon\.ico|favicon\.svg|favicon-32\.png|apple-touch-icon\.png|site\.webmanifest|assets\/[^"]*)"/g, '$1="/$2"')
        .replace(/href="index\.html#/g, 'href="/#').replace(/href="index\.html"/g, 'href="/"')
        .replace(/href="privacy-policy\.html"/g, 'href="/privacy-policy/"').replace(/href="refund-policy\.html"/g, 'href="/refund-policy/"')
+       .replace(/href="warranty\.html"/g, 'href="/warranty/"')
        .replace(/href="https:\/\/www\.riotel\.in"/g, 'href="/"');
   return h;
 }
@@ -265,13 +266,14 @@ for (const f of fs.readdirSync(SRC)) {
   if (/\.(png|ico|svg|webmanifest|pdf)$/.test(f)) fs.copyFileSync(path.join(SRC, f), path.join(OUT, f));
 }
 for (const pg of pages) write(path.join(pg.path, "index.html"), render(pg));
+write("warranty/index.html", policy("warranty.html", "/warranty/"));
 write("privacy-policy/index.html", policy("privacy-policy.html", "/privacy-policy/"));
 write("refund-policy/index.html", policy("refund-policy.html", "/refund-policy/"));
 write("404.html", NOT_FOUND);
 fs.copyFileSync(path.join(SRC, "_redirects"), path.join(OUT, "_redirects"));
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = [...pages.map(p => p.path), "/privacy-policy/", "/refund-policy/"];
+const urls = [...pages.map(p => p.path), "/warranty/", "/privacy-policy/", "/refund-policy/"];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${abs(u)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}
