@@ -6,7 +6,7 @@ $argsList = @("tools/serve.js", $root); if ($spa) { $argsList += "--spa" }
 $srv = Start-Process node -ArgumentList $argsList -WorkingDirectory $here -PassThru -WindowStyle Hidden
 Start-Sleep -Milliseconds 800
 $pages = @("/", "/products/phones/roks/", "/products/data-cables/", "/products/data-cables/hx-32/", "/products/speakers/hs35/", "/#phone-raix", "/#cables/hx-45",
-           "/products/phones/", "/products/earbuds/hw-36/", "/privacy-policy/", "/refund-policy/", "/no-such-page/")
+           "/products/phones/", "/products/earbuds/hw-36/", "/privacy-policy/", "/warranty/", "/no-such-page/")
 $i = 0
 try {
   foreach ($p in $pages) {

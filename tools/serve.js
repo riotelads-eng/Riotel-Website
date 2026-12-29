@@ -37,7 +37,9 @@ http.createServer((req, res) => {
       (/[?&]debug=scroll\b/.test(req.url) ? "addEventListener('load',()=>setTimeout(()=>{const c=document.elementFromPoint(innerWidth/2,innerHeight/2);" +
         "document.title+=' [scrollY='+Math.round(scrollY)+' center='+(c&&(c.id||c.className||c.tagName))+' cardsIn='+document.querySelectorAll('.phone-card.in').length+'/'+document.querySelectorAll('.phone-card').length+']'},2500));" : "") + "</script>" +
       // headless test browsers stall CSS transitions: show every element in its end state
-      "<style>*{transition:none!important}</style>";
+      "<style>*{transition:none!important}</style>" +
+      // ?debug=only:faq → show just that section (for screenshots of sections far down the page)
+      ((m => m ? `<style>body>*:not(#${m[1]}){display:none!important}</style>` : "")(req.url.match(/[?&]debug=only:([\w-]+)/)));
     return res.end(fs.readFileSync(file, "utf8").replace("<head>", "<head>" + hook));
   }
   fs.createReadStream(file).pipe(res);

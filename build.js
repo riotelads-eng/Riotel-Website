@@ -155,6 +155,9 @@ function headFor(pg) {
   ];
   if (pg.home) {
     t.push(jsonLd(ORG));
+    t.push(jsonLd({ "@context": "https://schema.org", "@type": "FAQPage",
+      mainEntity: D.FAQ.map(f => ({ "@type": "Question", name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a.replace(/<[^>]+>/g, "") } })) }));
     t.push(jsonLd({ "@context": "https://schema.org", "@type": "WebSite", name: "Riotel", url: SITE_URL + "/", publisher: { "@id": SITE_URL + "/#org" } }));
   }
   if (pg.crumbs) {
@@ -229,6 +232,8 @@ function render(pg) {
   // replace the template's own title/robots with this page's head tags
   html = html.replace(/<!-- TEST SITE:[^\n]*\n/, "").replace(/<meta name="robots"[^>]*>\n?/, "");
   html = html.replace(/<title>[^<]*<\/title>/, headFor(pg));
+  // FAQ answers in the HTML itself (every page carries the home sections behind its panel)
+  html = html.replace('<div class="faq-list reveal" id="faqList"></div>', `<div class="faq-list reveal" id="faqList">${D.faqHTML()}</div>`);
   if (pg.product) html = productBody(html, pg.product);
   else if (pg.cat) html = categoryBody(html, pg);
   else if (pg.list) html = phonesBody(html, pg);

@@ -428,6 +428,21 @@
   }
 
   /* FOOTER COLUMNS */
+  /* FAQ: native <details>, so it opens without JavaScript too */
+  .faq-list{display:grid;gap:12px;max-width:900px}
+  .faq-list details{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);transition:border-color .3s,background .3s}
+  .faq-list details[open]{border-color:rgba(255,138,61,.35);background:linear-gradient(180deg,rgba(255,138,61,.06),transparent)}
+  .faq-list summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 26px;font:600 clamp(16px,1.4vw,19px)/1.4 Sora}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary i{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .4s cubic-bezier(.22,1,.36,1),background .3s}
+  .faq-list summary i::before,.faq-list summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--text);translate:-50% -50%;border-radius:2px}
+  .faq-list summary i::after{rotate:90deg;transition:rotate .4s cubic-bezier(.22,1,.36,1)}
+  .faq-list details[open] summary i{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent}
+  .faq-list details[open] summary i::after{rotate:0deg}
+  .faq-list .ans{padding:0 26px 22px;color:var(--muted);line-height:1.75;max-width:760px}
+  .faq-list .ans a{color:var(--text);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
+  .faq-list .ans a:hover{text-decoration-color:var(--accent2)}
+  @media (max-width:620px){.faq-list summary{padding:18px 18px}.faq-list .ans{padding:0 18px 18px}}
   footer .fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr 1fr;align-items:start;gap:30px}
   .fcols h4{font:600 13px Sora;letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin-bottom:16px}
   .fcols a,.fcols span{display:block;margin-bottom:10px;line-height:1.6}
@@ -613,7 +628,8 @@
     <li><a href="#showcase"><span>02</span>Why Riotel</a></li>
     <li><a href="#accessories"><span>03</span>Accessories</a></li>
     <li><a href="#about"><span>04</span>About</a></li>
-    <li><a href="#contact"><span>05</span>Contact</a></li>
+    <li><a href="#faq"><span>05</span>FAQ</a></li>
+    <li><a href="#contact"><span>06</span>Contact</a></li>
   </ul>
   <div class="mm-foot"><a href="#contact" class="btn btn-primary">Find a Dealer →</a><small>© 2026 Riotel</small></div>
 </div>
@@ -826,6 +842,20 @@
   </div>
 </section>
 
+<!-- FAQ: questions come from FAQ in assets/js/data.js (the builder writes them into the HTML) -->
+<section class="block faq" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <div class="reveal">
+        <div class="tag">04 — FAQ</div>
+        <h2>Questions,<br><span class="grad">answered.</span></h2>
+      </div>
+      <p class="reveal">Quick answers about buying, warranty and becoming a Riotel dealer. Still have a question? Just ask us.</p>
+    </div>
+    <div class="faq-list reveal" id="faqList"></div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="block" id="partner">
   <div class="wrap">
@@ -836,15 +866,13 @@
       <div class="ctas">
         <a href="#contact" class="btn btn-primary">Contact Us →</a>
         <a href="tel:+918929224422" class="btn btn-ghost">Call +91 89292 24422</a>
-        <a href="/Riotel-Catalogue.pdf" class="btn btn-ghost js-catalogue" download>
-          <svg class="bico" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download Catalogue</a>
       </div>
     </div>
 
     <!-- CONTACT -->
     <div class="ct" id="contact">
       <div class="ct-info">
-        <div class="head"><div><div class="tag">04 — Contact</div><h2>Let's<br><span class="grad">talk.</span></h2></div></div>
+        <div class="head"><div><div class="tag">05 — Contact</div><h2>Let's<br><span class="grad">talk.</span></h2></div></div>
         <p class="ct-lead">We're here to help! Whether you have a question about your order, need help with a return, or just want to share feedback, we'd love to hear from you.</p>
         <a class="ct-item reveal" href="tel:+918929224422">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
@@ -878,7 +906,7 @@
     <div class="fbig" id="fbig" aria-hidden="true"><span>R</span><span>I</span><span>O</span><span>T</span><span>E</span><span>L</span></div>
     <div class="wrap fcols">
       <div class="fbrand"><img src="/assets/logo.png" alt="Riotel"><p>Stay powered. Stay connected. Stay ahead.</p></div>
-      <div><h4>Explore</h4><a href="#phones">Mobile Phones</a><a href="#accessories">Accessories</a><a href="#about">About Us</a><a href="#contact">Contact Us</a><a href="/Riotel-Catalogue.pdf" class="js-catalogue" download>Download Catalogue</a></div>
+      <div><h4>Explore</h4><a href="#phones">Mobile Phones</a><a href="#accessories">Accessories</a><a href="#about">About Us</a><a href="#faq">FAQ</a><a href="#contact">Contact Us</a></div>
       <div><h4>Products</h4><a href="/products/phones/">Keypad Phones</a><a href="/products/chargers/">Chargers</a><a href="/products/data-cables/">Data Cables</a><a href="/products/earbuds/">Earbuds</a><a href="/products/neckbands/">Neckbands</a><a href="/products/headphones/">Headphones</a><a href="/products/speakers/">Speakers</a></div>
       <div><h4>Get in touch</h4><a href="tel:+918929224422">+91 89292 24422</a><a href="mailto:info@riotel.in">info@riotel.in</a><span>D-47, Sector-80, Noida,<br>Uttar Pradesh 201305</span></div>
       <div><h4>Follow us</h4><a href="https://www.facebook.com/riotelindia/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/riotelindia/" target="_blank" rel="noopener">Instagram</a></div>
@@ -1104,7 +1132,7 @@
     }));
   });
 
-  // ---------- WhatsApp + catalogue ----------
+  // ---------- WhatsApp ----------
   const WA_NUMBER = "918929224422";
   // marketplace product links, by model name, e.g. flipkart: { "HX 45": "https://www.flipkart.com/..." } (empty for now)
   const BUY_LINKS = { flipkart: {}, amazon: {} };
@@ -1112,21 +1140,14 @@
   const FLIPKART_STORE = "https://www.flipkart.com/search?q=riotel&otracker=search&otracker1=search&marketplace=FLIPKART&as-show=on&as=off&sort=popularity";
   const waLink = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
   document.getElementById("waFloat").href = waLink("Hi Riotel, I would like to know more about your products.");
-  // The catalogue PDF arrives later: until Riotel-Catalogue.pdf sits next to index.html, the button asks for it on WhatsApp.
-  document.querySelectorAll(".js-catalogue").forEach(a => a.addEventListener("click", async e => {
-    e.preventDefault();
-    let ok = false;
-    if (location.protocol.startsWith("http")) {
-      try { ok = (await fetch(a.getAttribute("href"), { method: "HEAD" })).ok; } catch (err) { /* offline */ }
-    }
-    if (ok) {
-      const d = document.createElement("a");
-      d.href = a.getAttribute("href"); d.download = "Riotel-Catalogue.pdf";
-      document.body.append(d); d.click(); d.remove();
-    } else {
-      window.open(waLink("Hi Riotel, please share your latest product catalogue."), "_blank", "noopener");
-    }
-  }));
+
+  // ---------- FAQ: already in the built HTML; filled here only when the page is served unbuilt ----------
+  const faqList = document.getElementById("faqList");
+  if (!faqList.children.length) faqList.innerHTML = faqHTML();
+  // one answer open at a time keeps the list short
+  faqList.addEventListener("toggle", e => {
+    if (e.target.open) faqList.querySelectorAll("details[open]").forEach(d => { if (d !== e.target) d.open = false; });
+  }, true);
 
   // ---------- Search + filter: phones grid ----------
   // one lowercase string per phone with everything a visitor might type

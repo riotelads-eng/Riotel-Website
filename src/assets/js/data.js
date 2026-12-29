@@ -236,6 +236,30 @@ ACC_INFO["HS35"] = {
   extras: ["Hi-Fi Sound", "Strong & Durable Build", "Wide Device Compatibility"],
 };
 
+// ---------- FAQ (home page section + FAQ structured data for Google) ----------
+// q = question, a = answer (simple HTML: links allowed). DRAFT 2026-12-29: only facts already on the site or given by the owner.
+const FAQ = [
+  { q: "Where can I buy Riotel products?",
+    a: 'You can buy Riotel phones and accessories from the <a href="https://www.flipkart.com/search?q=riotel" target="_blank" rel="noopener">Riotel store on Flipkart</a>, or from your nearest Riotel dealer or mobile shop. Products are not sold online on this website.' },
+  { q: "How can I become a Riotel dealer or distributor?",
+    a: 'Fill in the <a href="#contact">contact form</a>, or call / WhatsApp us on <a href="tel:+918929224422">+91 89292 24422</a>. Our team will share dealer pricing and product availability for your area.' },
+  { q: "What warranty do Riotel products have?",
+    a: 'All Riotel products have a replacement warranty: 365 days on chargers, headphones and speakers, and 6 months on data cables, earbuds and neckbands. See the <a href="/warranty/">warranty page</a> for full details.' },
+  { q: "How do I claim warranty?",
+    a: 'Keep your original bill: no warranty claim is accepted without it. Contact the dealer you bought from, or call / WhatsApp Riotel on +91 89292 24422 with the product model, the IMEI or serial number and a photo of the bill. Read the <a href="/warranty/">warranty terms</a>.' },
+  { q: "Do Riotel keypad phones support Hindi?",
+    a: "Yes. Riotel keypad phones come with multi-language support, and the keypad shows both Hindi and English letters." },
+  { q: "Which Riotel phones have the biggest battery?",
+    a: 'Many Riotel phones, such as <a href="/products/phones/ryno/">Ryno</a>, <a href="/products/phones/rols/">Rols</a>, <a href="/products/phones/remo/">Remo</a> and <a href="/products/phones/rydr/">RYDR</a>, have a big 2500 mAh battery for long backup.' },
+  { q: "Does Riotel have a 4G keypad phone?",
+    a: 'Yes. <a href="/products/phones/rivo/">Riotel Rivo</a> supports 2G and 4G LTE and can run YouTube and Facebook.' },
+  { q: "Where is Riotel based?",
+    a: "Riotel is a brand of Scomt India Private Limited, D-47, Sector-80, Noida, Uttar Pradesh 201305." },
+];
+
+// the FAQ list markup (used by build.js for the HTML, and by the page itself when served unbuilt)
+const faqHTML = () => FAQ.map(f => `<details><summary>${f.q}<i aria-hidden="true"></i></summary><div class="ans">${f.a}</div></details>`).join("");
+
 // Site-wide names used in page titles
 const SITE = {
   url: "https://riotel.in",
@@ -250,4 +274,4 @@ const phonePath = p => `/products/phones/${slugOf(p.name)}/`;
 const catPath = key => `/products/${CAT_SLUG[key]}/`;
 const accPath = (key, it) => `/products/${CAT_SLUG[key]}/${slugOf(it.n)}/`;
 
-if (typeof module !== "undefined") module.exports = { SITE, PHONES, CATS, ACC_INFO, CAT_SLUG, slugOf, phonePath, catPath, accPath, isCut };
+if (typeof module !== "undefined") module.exports = { SITE, PHONES, CATS, ACC_INFO, FAQ, faqHTML, CAT_SLUG, slugOf, phonePath, catPath, accPath, isCut };
