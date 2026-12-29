@@ -54,6 +54,13 @@ PAGE = """<!doctype html>
   li{{position:relative;padding-left:22px;color:#c9cdd8;margin:6px 0}}
   li::before{{content:"";position:absolute;left:4px;top:.72em;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2))}}
   .addr{{margin-top:10px;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text)}}
+  .wt{{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0 6px;border:1px solid var(--line);border-radius:14px;overflow:hidden}}
+  .wt th,.wt td{{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line)}}
+  .wt tr:last-child td{{border-bottom:0}}
+  .wt th{{font:600 12px Sora;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.03)}}
+  .wt td{{color:#c9cdd8}} .wt td b{{color:var(--text);font-weight:600}}
+  .wt td.p{{color:var(--accent2);font-weight:600}}
+  .note{{font-size:13px;color:var(--muted)}}
   footer{{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}}
   footer .wrap{{width:min(1240px,100% - 32px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}}
   footer a{{text-decoration:none;margin-left:18px}} footer a:hover{{color:var(--text)}}
@@ -157,6 +164,12 @@ def sec(title, *parts, num=None):
             out.append(f"<h3>{html.escape(p[1])}</h3>")
         elif isinstance(p, tuple) and p[0] == "addr":
             out.append(f'<div class="addr">{p[1]}</div>')
+        elif isinstance(p, tuple) and p[0] == "table":     # ('table', [header, header], [[cell, cell], ...])
+            head = "".join(f"<th>{html.escape(h)}</th>" for h in p[1])
+            rows = "".join(f"<tr><td><b>{html.escape(a)}</b></td><td class=\"p\">{html.escape(b)}</td></tr>" for a, b in p[2])
+            out.append(f'<table class="wt"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>')
+        elif isinstance(p, tuple) and p[0] == "note":
+            out.append(f'<p class="note">{html.escape(p[1])}</p>')
         else:
             out.append(f"<p>{html.escape(p)}</p>")
     return "<section>" + "".join(out) + "</section>"
@@ -204,15 +217,26 @@ privacy = "".join([
 #  return / full refund. /refund-policy/ now redirects to /warranty/.)
 
 # ---- Warranty (2026-12-29, DRAFT for the owner to confirm: written on the usual terms of Indian keypad-phone and
-#      mobile-accessory brands; the period differs per product type, list to come from the owner) ----
+#      mobile-accessory brands; periods per product type from the owner, 2026-12-29; keypad phones still to come) ----
+DAYS365 = "365 Days Replacement Warranty*"
+MONTHS6 = "6 Months Replacement Warranty"
+PERIODS = [
+    ("Chargers", DAYS365),
+    ("Data Cables", MONTHS6),
+    ("Earbuds", MONTHS6),
+    ("Neckbands", MONTHS6),
+    ("Headphones", DAYS365),
+    ("Speakers", DAYS365),
+]
 CONTACT = ('Phone / WhatsApp: <a href="tel:+918929224422">+91 89292 24422</a><br>'
            'Email: <a href="mailto:info@riotel.in">info@riotel.in</a><br>'
            "Address: Scomt India Private Limited, D47, Sector-80, Noida, Gautam Buddha Nagar, Uttar Pradesh (201305)")
 warranty = "".join([
     sec("Warranty Period",
         "Riotel keypad mobile phones and accessories (chargers, data cables, earbuds, neckbands, headphones and speakers) come with "
-        "a replacement warranty that starts from the date of purchase shown on the invoice.",
-        "The warranty period is different for each type of product and is printed on the product box and the invoice.", num=1),
+        "a replacement warranty that starts from the date of purchase shown on the invoice. The period depends on the type of product:",
+        ("table", ["Product", "Warranty"], PERIODS),
+        ("note", "*Subject to the terms on this page. The warranty period is also printed on the product box."), num=1),
     sec("What Is Covered",
         "The warranty covers manufacturing defects in material or workmanship that stop the product from working as intended under "
         "normal use, for example:",
