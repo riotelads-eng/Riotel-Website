@@ -39,7 +39,9 @@ http.createServer((req, res) => {
       // headless test browsers stall CSS transitions: show every element in its end state
       "<style>*{transition:none!important}</style>" +
       // ?debug=only:faq → show just that section (for screenshots of sections far down the page)
-      ((m => m ? `<style>body>*:not(#${m[1]}){display:none!important}</style>` : "")(req.url.match(/[?&]debug=only:([\w-]+)/)));
+      ((m => m ? `<style>body>*:not(#${m[1]}){display:none!important}</style>` : "")(req.url.match(/[?&]debug=only:([\w-]+)/))) +
+      // ?debug=flow → run the click-through test (tools/flow_test.js) after load
+      (/[?&]debug=flow\b/.test(req.url) ? `<script>addEventListener('load',()=>{${fs.readFileSync(path.join(__dirname, "flow_test.js"), "utf8")}})</script>` : "");
     return res.end(fs.readFileSync(file, "utf8").replace("<head>", "<head>" + hook));
   }
   fs.createReadStream(file).pipe(res);

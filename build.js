@@ -17,6 +17,8 @@ const OUT = path.join(__dirname, "dist");
 // the domain is added), so canonical links and preview images always point at the site being served.
 const SITE_URL = (process.env.SITE_URL || process.env.URL || D.SITE.url).replace(/\/+$/, "");
 const ALLOW_INDEX = process.env.ALLOW_INDEX === "true";
+// copyright year in footers: the year of the build (every push rebuilds, so it moves on by itself)
+const YEAR = new Date().getFullYear();
 
 const COMPANY = {
   name: "Riotel",
@@ -70,14 +72,14 @@ const crumbs = (...items) => [["Home", "/"], ...items];
 
 pages.push({
   path: "/", title: D.SITE.homeTitle,
-  desc: `Riotel makes reliable keypad phones and mobile accessories for India: ${D.PHONES.length} phones, fast chargers, braided data cables, earbuds, neckbands, headphones and speakers. Become a Riotel dealer.`,
+  desc: `Riotel makes reliable keypad phones and mobile accessories for India: ${D.PHONES.length} phones, fast chargers, data cables, earbuds, neckbands and speakers. Become a dealer.`,
   og: ogImg("home", "/assets/hero_phone.webp"),
   home: true,
 });
 
 pages.push({
   path: "/products/phones/", title: "Keypad Phones" + D.SITE.titleSuffix,
-  desc: `Explore ${D.PHONES.length} Riotel keypad phones: big batteries up to 2500 mAh, Voice Talk, big music speakers, bright torches, Type-C charging and Hindi keypads. Find your perfect Riotel.`,
+  desc: `Explore ${D.PHONES.length} Riotel keypad phones with up to 2500 mAh batteries, Voice Talk, big music speakers, bright torches and Hindi keypads.`,
   og: ogImg("phones", "/assets/hero_phone.webp"),
   crumbs: crumbs(["Keypad Phones", "/products/phones/"]),
   list: D.PHONES.map(p => [p.name, D.phonePath(p)]),
@@ -231,7 +233,7 @@ function render(pg) {
   let html = TEMPLATE;
   // replace the template's own title/robots with this page's head tags
   html = html.replace(/<!-- TEST SITE:[^\n]*\n/, "").replace(/<meta name="robots"[^>]*>\n?/, "");
-  html = html.replace(/<title>[^<]*<\/title>/, headFor(pg));
+  html = html.replace(/<title>[^<]*<\/title>/, headFor(pg)).replace(/© \d{4}/g, `© ${YEAR}`);
   // FAQ answers in the HTML itself (every page carries the home sections behind its panel)
   html = html.replace('<div class="faq-list reveal" id="faqList"></div>', `<div class="faq-list reveal" id="faqList">${D.faqHTML()}</div>`);
   if (pg.product) html = productBody(html, pg.product);
@@ -249,7 +251,8 @@ function policy(file, urlPath) {
        .replace(/href="index\.html#/g, 'href="/#').replace(/href="index\.html"/g, 'href="/"')
        .replace(/href="privacy-policy\.html"/g, 'href="/privacy-policy/"').replace(/href="refund-policy\.html"/g, 'href="/refund-policy/"')
        .replace(/href="warranty\.html"/g, 'href="/warranty/"')
-       .replace(/href="https:\/\/www\.riotel\.in"/g, 'href="/"');
+       .replace(/href="https:\/\/www\.riotel\.in"/g, 'href="/"')
+       .replace(/© \d{4}/g, `© ${YEAR}`);
   return h;
 }
 
