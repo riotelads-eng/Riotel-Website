@@ -221,6 +221,7 @@ privacy = "".join([
 DAYS365 = "365 Days Replacement Warranty*"
 MONTHS6 = "6 Months Replacement Warranty"
 PERIODS = [
+    ("Keypad Mobile Phones", DAYS365),
     ("Chargers", DAYS365),
     ("Data Cables", MONTHS6),
     ("Earbuds", MONTHS6),
