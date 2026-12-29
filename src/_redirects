@@ -1,0 +1,32 @@
+# Netlify redirects. Old riotel.in (WordPress) addresses → the matching new pages, so links already
+# in Google, WhatsApp chats and printed material keep working (301 = moved for good, keeps SEO value).
+/mobile-phones/       /products/phones/        301
+/power-charger/       /products/chargers/      301
+/car-chargers/        /products/chargers/      301
+/data-cable/          /products/data-cables/   301
+/aux-cable/           /products/data-cables/   301
+/earbuds/             /products/earbuds/       301
+/earphones/           /products/earbuds/       301
+/neckband/            /products/neckbands/     301
+/soundbar/            /products/speakers/      301
+/powerbanks/          /                        301
+/about-us/            /#about                  301
+/contact-us/          /#contact                301
+/request-quote/       /#contact                301
+/corporate-enquiry/   /#partner                301
+/privacy-policy-2/    /privacy-policy/         301
+/shipping-guide/      /refund-policy/          301
+/shop/                /                        301
+/wishlist/            /                        301
+/blog/                /                        301
+/blog/*               /                        301
+/product/*            /                        301
+/product-category/*   /                        301
+/cart/                /                        301
+/checkout/            /                        301
+/my-account/*         /                        301
+
+# links from the first version of this site
+/privacy-policy.html  /privacy-policy/         301
+/refund-policy.html   /refund-policy/          301
+/index.html           /                        301
