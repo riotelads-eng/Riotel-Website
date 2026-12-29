@@ -24,7 +24,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{{--bg:#07080c;--card:#11141d;--line:rgba(255,255,255,.08);--text:#f3f4f7;--muted:#9aa1b2;--accent:#ff3b4e;--accent2:#ff8a3d}}
+  :root{{--bg:#07080c;--card:#11141d;--line:rgba(255,255,255,.08);--text:#f3f4f7;--muted:#9aa1b2;--accent:#ff3b4e;--accent2:#d4142f}}
   *{{box-sizing:border-box;margin:0;padding:0}}
   body{{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.7}}
   a{{color:inherit}}
@@ -47,7 +47,7 @@ PAGE = """<!doctype html>
   main{{padding-bottom:90px}}
   section{{padding:30px 32px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent);margin-bottom:16px}}
   h2{{font:700 22px/1.3 Sora;margin-bottom:12px}}
-  h2 b{{color:var(--accent2);font-weight:700;margin-right:8px}}
+  h2 b{{color:var(--accent);font-weight:700;margin-right:8px}}
   h3{{font:600 16px Sora;margin:16px 0 6px;color:var(--text)}}
   p{{color:#c9cdd8;margin:8px 0}}
   ul{{list-style:none;margin:8px 0}}
@@ -59,7 +59,7 @@ PAGE = """<!doctype html>
   .wt tr:last-child td{{border-bottom:0}}
   .wt th{{font:600 12px Sora;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.03)}}
   .wt td{{color:#c9cdd8}} .wt td b{{color:var(--text);font-weight:600}}
-  .wt td.p{{color:var(--accent2);font-weight:600}}
+  .wt td.p{{color:#ff5a68;font-weight:600}}
   .note{{font-size:13px;color:var(--muted)}}
   @media (max-width:620px){{.wt th,.wt td{{padding:11px 12px;font-size:14px}}}}
   footer{{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}}

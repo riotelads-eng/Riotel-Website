@@ -72,7 +72,7 @@ const FULL_CABLES = ["hx1_super", "hx10", "hx31", "hx_38", "hx_45_blue", "hx_45_
 const isCut = src => src.includes("/cables/") && !FULL_CABLES.some(f => src.endsWith(`/${f}.webp`));
 const CATS = {
   chargers: {
-    title: "Chargers", one: "Charger", word: "CHARGE", c: "#ff8a3d", hero: "/assets/charger.webp",
+    title: "Chargers", one: "Charger", word: "CHARGE", c: "#ff3b4e", hero: "/assets/charger.webp",
     lead: "Fast, safe power for every phone. Pick the charger that fits your device.",
     items: [["HC 12 Prime","hc_12_prime"],["HC 12 Pro","hc_12_pro"],["HC 15 Max","hc_15_max"],["HC 20i","hc_20i"],
             ["HC 21 Prime","hc_21_prime"],["HC 23 Prime","hc_23_prime"],
@@ -92,7 +92,7 @@ const CATS = {
     ],
   },
   cables: {
-    title: "Data Cables", one: "Data Cable", word: "CABLE", c: "#ff6a00", hero: "/assets/cable.webp",
+    title: "Data Cables", one: "Data Cable", word: "CABLE", c: "#e0263a", hero: "/assets/cable.webp",
     lead: "Strong, tangle-free cables built for everyday charging and data transfer.",
     items: [
       one("cables", "HX1 Super", "hx1_super"),

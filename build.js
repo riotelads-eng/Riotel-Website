@@ -260,8 +260,8 @@ function policy(file, urlPath) {
 const NOT_FOUND = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Riotel</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07080c;color:#eef0f5;font:16px/1.6 system-ui,sans-serif;text-align:center;padding:24px}
-h1{font-size:clamp(64px,14vw,140px);margin:0;background:linear-gradient(90deg,#ff3b4e,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
-a{display:inline-block;margin:6px;padding:12px 22px;border-radius:999px;background:linear-gradient(90deg,#ff3b4e,#ff8a3d);color:#fff;text-decoration:none;font-weight:600}
+h1{font-size:clamp(64px,14vw,140px);margin:0;background:linear-gradient(90deg,#ff3b4e,#d4142f);-webkit-background-clip:text;background-clip:text;color:transparent}
+a{display:inline-block;margin:6px;padding:12px 22px;border-radius:999px;background:linear-gradient(90deg,#ff3b4e,#d4142f);color:#fff;text-decoration:none;font-weight:600}
 a.g{background:none;border:1px solid rgba(255,255,255,.2)}p{color:#9aa1b2}</style></head><body><div>
 <img src="/assets/logo.png" alt="Riotel" style="height:34px"><h1>404</h1><p>This page doesn't exist. It may have moved.</p>
 <a href="/">Go to home</a><a class="g" href="/products/phones/">Phones</a><a class="g" href="/products/chargers/">Chargers</a><a class="g" href="/products/data-cables/">Data Cables</a>
