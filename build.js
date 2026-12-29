@@ -268,12 +268,11 @@ for (const f of fs.readdirSync(SRC)) {
 for (const pg of pages) write(path.join(pg.path, "index.html"), render(pg));
 write("warranty/index.html", policy("warranty.html", "/warranty/"));
 write("privacy-policy/index.html", policy("privacy-policy.html", "/privacy-policy/"));
-write("refund-policy/index.html", policy("refund-policy.html", "/refund-policy/"));
 write("404.html", NOT_FOUND);
 fs.copyFileSync(path.join(SRC, "_redirects"), path.join(OUT, "_redirects"));
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = [...pages.map(p => p.path), "/warranty/", "/privacy-policy/", "/refund-policy/"];
+const urls = [...pages.map(p => p.path), "/warranty/", "/privacy-policy/"];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${abs(u)}</loc><lastmod>${today}</lastmod></url>`).join("\n")}

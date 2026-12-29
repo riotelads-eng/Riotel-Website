@@ -78,13 +78,13 @@ PAGE = """<!doctype html>
     <div class="tag">Riotel · Policies</div>
     <h1>{title}</h1>
     <p class="lead">{desc}</p>
-    <nav class="tabs"><a href="warranty.html"{on_w}>Warranty</a><a href="privacy-policy.html"{on_p}>Privacy Policy</a><a href="refund-policy.html"{on_r}>Refund Policy</a></nav>
+    <nav class="tabs"><a href="warranty.html"{on_w}>Warranty</a><a href="privacy-policy.html"{on_p}>Privacy Policy</a></nav>
   </div>
   <main>{body}</main>
 </div>
 <footer><div class="wrap">
   <span>© 2026 Riotel · Scomt India Private Limited. All rights reserved.</span>
-  <span><a href="warranty.html">Warranty</a><a href="privacy-policy.html">Privacy Policy</a><a href="refund-policy.html">Refund Policy</a><a href="index.html#contact">Contact Us</a></span>
+  <span><a href="warranty.html">Warranty</a><a href="privacy-policy.html">Privacy Policy</a><a href="index.html#contact">Contact Us</a></span>
 </div></footer>
 <div class="bar" id="bar"></div>
 <script>
@@ -200,35 +200,19 @@ privacy = "".join([
                  "Address: D47, Sector-80, Noida, Gautam Buddha Nagar, Uttar Pradesh (201305)"), num=11),
 ])
 
-# ---- Refund Policy (from riotel.in/refund-policy; online-shop parts removed 2026-12-29) ----
-refund = "".join([
-    sec("7-Day Return Policy", "At Riotel, your satisfaction is important to us. If you are not completely happy with your purchase, "
-        "you may request a return within 7 days of the delivery date for a full refund.",
-        ("h3", "Please note:"),
-        ["You will need to return the product at your own expense to the address provided below."],
-        ("h3", "Return Address:"),
-        ("addr", "SCOMT INDIA PRIVATE LIMITED<br>D47, Sector-80, Noida, Gautam Buddha Nagar,<br>Uttar Pradesh (201305)"),
-        ("h3", "To be eligible for a return:"),
-        ["The item must be unused and in its original packaging.",
-         "It must be accompanied by the original invoice or proof of purchase.",
-         "The return will only be processed after we receive and verify the complete product along with all accessories and original packaging."],
-        ("h3", "Returns will not be accepted under the following conditions:"),
-        ["If any accessories are missing", "If the packaging is damaged or tampered",
-         "If the product shows signs of use such as scratches or wear"],
-        "Once the product is received and inspected, you will receive an email confirming the return status. If approved, the refund will "
-        "be processed to the original payment method used during the purchase."),
-])
+# (The Refund Policy page was removed on 2026-12-29: the site does not sell online and the owner dropped the 7-day
+#  return / full refund. /refund-policy/ now redirects to /warranty/.)
 
 # ---- Warranty (2026-12-29, DRAFT for the owner to confirm: written on the usual terms of Indian keypad-phone and
-#      mobile-accessory brands, around the site's "365 Days Replacement Warranty") ----
+#      mobile-accessory brands; the period differs per product type, list to come from the owner) ----
 CONTACT = ('Phone / WhatsApp: <a href="tel:+918929224422">+91 89292 24422</a><br>'
            'Email: <a href="mailto:info@riotel.in">info@riotel.in</a><br>'
            "Address: Scomt India Private Limited, D47, Sector-80, Noida, Gautam Buddha Nagar, Uttar Pradesh (201305)")
 warranty = "".join([
     sec("Warranty Period",
-        "Every Riotel product, keypad mobile phones and accessories alike (chargers, data cables, earbuds, neckbands, headphones "
-        "and speakers), comes with a 365 Days Replacement Warranty from the date of purchase shown on the invoice.",
-        "If a different warranty period is printed on the product box or the invoice, that period applies.", num=1),
+        "Riotel keypad mobile phones and accessories (chargers, data cables, earbuds, neckbands, headphones and speakers) come with "
+        "a replacement warranty that starts from the date of purchase shown on the invoice.",
+        "The warranty period is different for each type of product and is printed on the product box and the invoice.", num=1),
     sec("What Is Covered",
         "The warranty covers manufacturing defects in material or workmanship that stop the product from working as intended under "
         "normal use, for example:",
@@ -249,7 +233,7 @@ warranty = "".join([
          "Damage caused by misuse, negligence or use against the instructions in the user manual",
          "Loss of contacts, messages or other data stored on the phone"], num=3),
     sec("How to Claim Warranty",
-        ["Keep the original invoice or bill and, if possible, the product box.",
+        ["Keep the original invoice or bill safe: no warranty claim is accepted without it. Keep the product box too, if possible.",
          "Contact the dealer or shop you bought the product from, or contact Riotel directly (details below).",
          "Share your name, phone number, the product model, the IMEI or serial number (for phones), a photo of the invoice and a short "
          "description of the problem.",
@@ -257,24 +241,26 @@ warranty = "".join([
          "For products bought on Flipkart or other online marketplaces, first use the marketplace's return or replacement option within "
          "its return window. After that, contact Riotel for warranty."], num=4),
     sec("Replacement Terms",
-        ["A valid invoice or proof of purchase is required. Without it, the warranty is counted from the manufacturing date.",
+        ["Warranty is given only against a valid invoice or bill. Without a bill, no warranty claim is accepted.",
          "The warranty is for replacement only; it is not a cash refund.",
          "A replaced product is covered for the remaining period of the original warranty.",
          "The replaced (old) product becomes the property of Riotel.",
          "Please back up your contacts and data before handing over a phone. Riotel is not responsible for data loss.",
-         "Courier charges for sending the product to Riotel may have to be borne by the customer.",
          "The decision on warranty eligibility is made after inspection by Riotel."], num=5),
     sec("Contact for Warranty", "For any warranty question or claim, reach us at:", ("addr", CONTACT), num=6),
 ])
 
 pages = {
-    "warranty.html": dict(title="Warranty", desc="365 Days Replacement Warranty on Riotel keypad phones and accessories: what is covered and how to claim.",
-                          body=warranty, on_w=' class="on"', on_p="", on_r=""),
+    "warranty.html": dict(title="Warranty", desc="Replacement warranty on Riotel keypad phones and accessories: what is covered and how to claim.",
+                          body=warranty, on_w=' class="on"', on_p=""),
     "privacy-policy.html": dict(title="Privacy Policy", desc="How Riotel collects, uses and protects your information.",
-                                body=privacy, on_w="", on_p=' class="on"', on_r=""),
-    "refund-policy.html": dict(title="Refund Policy", desc="7-day return terms for Riotel products.",
-                               body=refund, on_w="", on_p="", on_r=' class="on"'),
+                                body=privacy, on_w="", on_p=' class="on"'),
 }
+# the refund page no longer exists
+old = os.path.join(SITE, "refund-policy.html")
+if os.path.exists(old):
+    os.remove(old)
+    print("removed refund-policy.html")
 for name, kw in pages.items():
     open(os.path.join(SITE, name), "w", encoding="utf-8").write(PAGE.format(**kw))
     print("wrote", name)

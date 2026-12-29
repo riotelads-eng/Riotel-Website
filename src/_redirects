@@ -15,7 +15,9 @@
 /request-quote/       /#contact                301
 /corporate-enquiry/   /#partner                301
 /privacy-policy-2/    /privacy-policy/         301
-/shipping-guide/      /refund-policy/          301
+/shipping-guide/      /warranty/               301
+# the refund policy page was removed (no online sales); returns are handled under the warranty
+/refund-policy/       /warranty/               301
 /shop/                /                        301
 /wishlist/            /                        301
 /blog/                /                        301
@@ -28,5 +30,5 @@
 
 # links from the first version of this site
 /privacy-policy.html  /privacy-policy/         301
-/refund-policy.html   /refund-policy/          301
+/refund-policy.html   /warranty/               301
 /index.html           /                        301
