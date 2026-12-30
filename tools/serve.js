@@ -15,14 +15,20 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", "
   ".webmanifest": "application/manifest+json", ".xml": "application/xml", ".txt": "text/plain", ".pdf": "application/pdf" };
 
 function resolve(urlPath) {
-  const p = path.join(root, decodeURIComponent(urlPath.split("?")[0]));
+  let p;
+  try { p = path.join(root, decodeURIComponent(urlPath.split("?")[0])); } catch { return null; }
   if (!p.startsWith(root)) return null;
   const tries = [p, path.join(p, "index.html"), p + ".html"];
-  return tries.find(f => fs.existsSync(f) && fs.statSync(f).isFile()) || null;
+  return tries.find(f => { try { return fs.statSync(f).isFile(); } catch { return false; } }) || null;
 }
 
-http.createServer((req, res) => {
+// a build swaps dist/ in at its very end: while that happens (dist.tmp exists or dist is briefly gone),
+// requests wait and try again instead of failing, so a page open in the browser keeps getting its photos
+const building = () => fs.existsSync(path.join(root, "..", path.basename(root) + ".tmp")) || !fs.existsSync(root);
+
+function handle(req, res, attempt = 0) {
   let file = resolve(req.url);
+  if (!file && building() && attempt < 40) return setTimeout(() => handle(req, res, attempt + 1), 150);
   let status = 200;
   if (!file && spa && req.url.startsWith("/products/")) file = path.join(root, "index.html");
   if (!file) { file = path.join(root, "404.html"); status = 404; if (!fs.existsSync(file)) { res.writeHead(404); return res.end("Not found"); } }
@@ -55,5 +61,14 @@ http.createServer((req, res) => {
     const tail = vf && fs.existsSync(vf) ? `<style>${fs.readFileSync(vf, "utf8")}</style>` : "";
     return res.end(fs.readFileSync(file, "utf8").replace("<head>", "<head>" + hook).replace("</head>", tail + "</head>"));
   }
-  fs.createReadStream(file).pipe(res);
+  const stream = fs.createReadStream(file);
+  // a file removed mid-read (a build swapping folders) must never crash the server
+  stream.on("error", () => { if (!res.headersSent) res.writeHead(503); res.end(); });
+  stream.pipe(res);
+}
+
+http.createServer((req, res) => {
+  try { handle(req, res); } catch (err) { try { if (!res.headersSent) res.writeHead(500); res.end(); } catch {} }
 }).listen(port, () => console.log(`Serving ${root} on http://localhost:${port}`));
+// last safety net: log, never exit, so the owner's "Site kholo" window keeps serving
+process.on("uncaughtException", err => console.error("serve.js error (still running):", err.message));
