@@ -1,4 +1,4 @@
-﻿"""Privacy + Refund policy pages for the Riotel website, in the site's dark style.
+"""Privacy + Refund policy pages for the Riotel website, in the site's dark style.
 Text started from riotel.in (2026-12-24). On 2026-12-29 the online-shop parts (orders, cancellation, shipping, COD,
 payments, accounts) were removed, because this site does not sell online.
 Run:  python tools/make_policies.py   -> src/privacy-policy.html, src/refund-policy.html  (then node build.js)"""
@@ -13,7 +13,7 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- TEST SITE: keeps the Netlify preview out of Google. Remove this line when the site goes live. -->
 <meta name="robots" content="noindex, nofollow">
-<title>{title} â€” Riotel</title>
+<title>{title} — Riotel</title>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -78,12 +78,12 @@ PAGE = """<!doctype html>
 </head>
 <body>
 <header><div class="wrap">
-  <a class="back" href="index.html"><span>â†</span>Back to Riotel</a>
+  <a class="back" href="index.html"><span>←</span>Back to Riotel</a>
   <a href="index.html"><img src="assets/logo.png" alt="Riotel"></a>
 </div></header>
 <div class="wrap">
   <div class="hero">
-    <div class="tag">Riotel Â· Policies</div>
+    <div class="tag">Riotel · Policies</div>
     <h1>{title}</h1>
     <p class="lead">{desc}</p>
     <nav class="tabs"><a href="warranty.html"{on_w}>Warranty</a><a href="privacy-policy.html"{on_p}>Privacy Policy</a></nav>
@@ -91,7 +91,7 @@ PAGE = """<!doctype html>
   <main>{body}</main>
 </div>
 <footer><div class="wrap">
-  <span>Â© 2026 Riotel Â· Scomt India Private Limited. All rights reserved.</span>
+  <span>© 2026 Riotel · Scomt India Private Limited. All rights reserved.</span>
   <span><a href="warranty.html">Warranty</a><a href="privacy-policy.html">Privacy Policy</a><a href="index.html#contact">Contact Us</a></span>
 </div></footer>
 <div class="bar" id="bar"></div>
