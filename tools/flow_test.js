@@ -56,6 +56,30 @@
     await wait(200);
     const shown = [...document.querySelectorAll("#phoneGrid .phone-card")].filter(c => c.offsetParent !== null).length;
     expect("search 4g", shown, 1);
+    q.value = ""; q.dispatchEvent(new Event("input", { bubbles: true }));
+    await wait(300);
+    // 7. close → open again: everything faded on closing must be visible again, nothing left behind
+    const op = sel => getComputedStyle(document.querySelector(sel)).opacity;
+    for (let round = 0; round < 2; round++) {
+      click(document.querySelector("#phoneGrid .phone-card"));
+      await wait(2600);
+      expect(`reopen ${round} title visible`, op("#phTitle"), "1");
+      expect(`reopen ${round} features visible`, op("#phBody"), "1");
+      expect(`reopen ${round} photo visible`, document.getElementById("phImg").style.visibility, "");
+      click(document.getElementById("phClose"));
+      await wait(1300);
+    }
+    click(document.querySelector('.acc-card[data-cat="earbuds"]'));
+    await wait(1300);
+    click(document.getElementById("pClose"));
+    await wait(1300);
+    click(document.querySelector('.acc-card[data-cat="earbuds"]'));
+    await wait(2600);
+    expect("category reopen title visible", op("#pTitle"), "1");
+    expect("category reopen picture visible", document.getElementById("pHeroImg").style.visibility, "");
+    click(document.getElementById("pClose"));
+    await wait(1300);
+    expect("no flying copies left", document.querySelectorAll(".p-fly").length, 0);
   } catch (err) { log.push("error: " + err.message); }
   document.title = log.length ? "FLOW FAIL: " + log.join(" | ") : "FLOW OK";
 })();

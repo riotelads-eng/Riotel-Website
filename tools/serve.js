@@ -39,9 +39,14 @@ http.createServer((req, res) => {
       // headless test browsers stall CSS transitions: show every element in its end state
       "<style>*{transition:none!important}</style>" +
       // ?debug=only:faq → show just that section (for screenshots of sections far down the page)
-      ((m => m ? `<style>body>*:not(#${m[1]}){display:none!important}</style>` : "")(req.url.match(/[?&]debug=only:([\w-]+)/))) +
+      ((m => m ? `<style>body>*:not(#${m[1]}):not(.panel):not(.p-fly){display:none!important}</style>` : "")(req.url.match(/[?&]debug=[^&]*only:([\w-]+)/))) +
       // ?debug=imgs → after a while, list every <img> that failed to load or is invisible (opacity 0 / hidden)
       (/[?&]debug=imgs\b/.test(req.url) ? "<script>addEventListener('load',()=>setTimeout(()=>{const bad=[...document.images].filter(i=>!i.closest('.panel')).map(i=>{const s=getComputedStyle(i);const broken=i.complete&&i.naturalWidth===0;let hidden=false,e=i;while(e&&e!==document.body){const c=getComputedStyle(e);if(c.opacity==='0'||c.visibility==='hidden'||c.display==='none'){hidden=true;break}e=e.parentElement}return (broken||hidden)?(broken?'BROKEN ':'HIDDEN ')+(i.getAttribute('src')||'(no src)'):null}).filter(Boolean);document.title='IMGS '+bad.length+': '+bad.join(' | ')},6000))</script>" : "") +
+      // ?debug=closeframe&card=3&at=380 → open a phone card, close it, and freeze every animation <at> ms into the
+      // closing, so a screenshot shows that moment (&cat=chargers does the same with an accessory category)
+      (/[?&]debug=closeframe\b/.test(req.url) ? `<script>addEventListener('load',()=>{const u=new URLSearchParams(location.search);const at=+u.get('at')||380;const cat=u.get('cat');
+        const tgt=cat?document.querySelector('.acc-card[data-cat="'+cat+'"]'):document.querySelectorAll('#phoneGrid .phone-card')[+u.get('card')||0];setTimeout(()=>{cat?document.querySelector('.acc-card[data-cat="'+cat+'"]').click():document.querySelectorAll('#phoneGrid .phone-card')[+u.get('card')||0].click();
+        setTimeout(()=>{document.getElementById(cat?'pClose':'phClose').click();setTimeout(()=>{document.getAnimations().forEach(a=>a.pause());document.title='FROZEN '+at},at)},2600)},800)})</script>` : "") +
       // ?debug=flow → run the click-through test (tools/flow_test.js) after load
       (/[?&]debug=flow\b/.test(req.url) ? `<script>addEventListener('load',()=>{${fs.readFileSync(path.join(__dirname, "flow_test.js"), "utf8")}})</script>` : "");
     // &css=A_ruby → try a colour style from tools/variants/ without changing the site (added last, so it wins)

@@ -598,6 +598,10 @@
   .mcat:hover{border-color:var(--k);transform:translateY(-4px);background:color-mix(in srgb,var(--k) 10%,transparent)}
   .mcat:hover img{transform:scale(1.15) rotate(-6deg)}
   .p-fly{position:fixed;z-index:120;margin:0;pointer-events:none;object-fit:contain;filter:drop-shadow(0 40px 50px rgba(0,0,0,.65));transform-origin:center}
+  /* closing: the card the product flew back into lands with a small bounce and a red glow */
+  @keyframes land{0%{transform:scale(.965)}55%{transform:scale(1.015)}100%{transform:none}}
+  @keyframes landGlow{0%{box-shadow:0 0 0 0 rgba(var(--glow),0)}30%{box-shadow:0 0 0 2px rgba(var(--glow),.8),0 0 44px rgba(var(--glow),.45)}100%{box-shadow:0 0 0 1px rgba(var(--glow),0),0 0 0 rgba(var(--glow),0)}}
+  .landed{animation:land .6s cubic-bezier(.22,1,.36,1),landGlow 1.3s ease-out}
 
   .js .reveal,.js .reveal-card,.js .reveal-why{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
   .js .reveal.in,.js .reveal-card.in,.js .reveal-why.in{opacity:1;transform:none}
@@ -1616,25 +1620,66 @@
     heroIntro();
   }
 
+  // ---------- Closing = the opening in reverse: the text drops away, the product flies back into its card,
+  //            the page folds into that card, and the card lands with a little bounce and a red glow ----------
+  const onScreen = r => r && r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  function flyBack(fromImg, toImg, dur) {
+    const fr = fromImg && fromImg.getBoundingClientRect(), tr = toImg && toImg.getBoundingClientRect();
+    if (!onScreen(fr) || !onScreen(tr) || !fromImg.complete || !fromImg.naturalWidth) return false;
+    const fly = new Image();
+    fly.src = fromImg.currentSrc || fromImg.src;
+    fly.className = "p-fly";
+    Object.assign(fly.style, { left: fr.left + "px", top: fr.top + "px", width: fr.width + "px", height: fr.height + "px" });
+    document.body.append(fly);
+    fromImg.style.visibility = "hidden";
+    toImg.style.opacity = 0;
+    const dx = tr.left + tr.width / 2 - (fr.left + fr.width / 2), dy = tr.top + tr.height / 2 - (fr.top + fr.height / 2);
+    const s = Math.min(tr.width / fr.width, tr.height / fr.height);
+    // long bars (the speaker) only tilt a little, like on the way in
+    const tilt = fr.width > fr.height * 2 ? 3 : 12;
+    animate(fly, { transform: ["none", `translate(${dx * 0.45}px, ${dy * 0.45 - 60}px) scale(${(1 + s) / 2}) rotate(${tilt}deg)`, `translate(${dx}px, ${dy}px) scale(${s}) rotate(0deg)`] },
+      { duration: dur, ease: [0.65, 0, 0.35, 1] });
+    setTimeout(() => { toImg.style.opacity = ""; fly.remove(); fromImg.style.visibility = ""; }, dur * 1000 + 30);
+    return true;
+  }
+  function land(card) {
+    if (!card || !onScreen(card.getBoundingClientRect())) return;
+    card.classList.remove("landed");
+    void card.offsetWidth;            // restart the animation if it is already there
+    card.classList.add("landed");
+    setTimeout(() => card.classList.remove("landed"), 1400);
+  }
+  // text that faded out on closing comes back for the next opening
+  const unfade = sel => document.querySelectorAll(sel).forEach(el => { el.style.opacity = ""; el.style.transform = ""; });
+
+  const P_FADE = "#panel .p-in, #pTitle, #pWord, #pSubTitle";
   function closePanel(after) {
     if (!panel.classList.contains("open") || closing) return;
     closing = true;
+    const card = sourceCard;
     const done = () => {
       panel.classList.remove("open", "anim");
       panel.style.clipPath = "";
       floatAnim && floatAnim.stop();
+      unfade(P_FADE);
       lockScroll(false);
       current = null; closing = false;
+      land(card);
       after && after();
     };
     if (reduce) return done();
+    floatAnim && floatAnim.stop();
+    // 1) the models and the text drop away
     animate([...pGrid.children], { opacity: 0, y: 30 }, { duration: 0.25 });
-    let r = sourceCard && sourceCard.getBoundingClientRect();
-    if (!r || r.right < 0 || r.left > innerWidth || r.bottom < 0 || r.top > innerHeight)
-      r = { top: innerHeight / 2, left: innerWidth / 2, right: innerWidth / 2, bottom: innerHeight / 2 };
+    animate(P_FADE, { opacity: 0, y: 24 }, { duration: 0.28, ease: "easeIn" });
+    // 2) the category picture flies back into its card
+    if (!flyBack(pHeroImg, card && card.querySelector(".img img"), 0.75)) animate(pHeroImg, { opacity: 0, scale: 0.9 }, { duration: 0.3 });
+    // 3) the page folds into the card
+    let r = card && card.getBoundingClientRect();
+    if (!onScreen(r)) r = { top: innerHeight / 2, left: innerWidth / 2, right: innerWidth / 2, bottom: innerHeight / 2 };
     const to = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 30px)`;
-    animate(panel, { clipPath: ["inset(0px 0px 0px 0px round 0px)", to] }, { duration: 0.75, ease: [0.76, 0, 0.24, 1] });
-    setTimeout(done, 760);
+    animate(panel, { clipPath: ["inset(0px 0px 0px 0px round 0px)", to] }, { duration: 0.75, delay: 0.12, ease: [0.76, 0, 0.24, 1] });
+    setTimeout(done, 900);
   }
 
   function switchTo(key) {
@@ -1852,19 +1897,29 @@
     if (phIO) phPanel.querySelectorAll(".ph-feat, .ph-extras > div, .ph-cta").forEach(el => { el.style.opacity = 0; phIO.observe(el); });
   }
 
+  const PH_FADE = "#phPanel .ph-in, #phTitle, #phBody, #phViews, #phWord";
   function phClose(after) {
     if (!phPanel.classList.contains("open")) return;
+    const card = phCard;
     const done = () => {
       phPanel.classList.remove("open");
       phPanel.style.clipPath = "";
+      unfade(PH_FADE);
+      $("phImg").style.opacity = "";
       // an accessory page sits on top of its category panel, which keeps the page locked
       if (!panel.classList.contains("open")) lockScroll(false);
+      land(card);
       after && after();
     };
     if (reduce) return done();
-    const to = insetOf(cardRect(phCard));
-    animate(phPanel, { clipPath: ["inset(0px 0px 0px 0px round 0px)", to] }, { duration: 0.75, ease: [0.76, 0, 0.24, 1] });
-    setTimeout(done, 760);
+    // 1) the text and the feature cards drop away
+    animate(PH_FADE, { opacity: 0, y: 30 }, { duration: 0.28, ease: "easeIn" });
+    // 2) the phone / product flies back into its card (a phone card's stage, or a model card in a category)
+    if (!flyBack($("phImg"), card && card.querySelector(".stage img, .pimg img"), 0.75)) animate("#phImg", { opacity: 0, scale: 0.9 }, { duration: 0.3 });
+    // 3) the page folds into the card
+    const to = insetOf(cardRect(card));
+    animate(phPanel, { clipPath: ["inset(0px 0px 0px 0px round 0px)", to] }, { duration: 0.75, delay: 0.12, ease: [0.76, 0, 0.24, 1] });
+    setTimeout(done, 900);
   }
   // where a detail page goes back to: its category page if that is open underneath, otherwise home
   const behindPath = () => panel.classList.contains("open") && current ? catPath(current) : "/";
