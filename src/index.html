@@ -602,6 +602,9 @@
   @keyframes land{0%{transform:scale(.965)}55%{transform:scale(1.015)}100%{transform:none}}
   @keyframes landGlow{0%{box-shadow:0 0 0 0 rgba(var(--glow),0)}30%{box-shadow:0 0 0 2px rgba(var(--glow),.8),0 0 44px rgba(var(--glow),.45)}100%{box-shadow:0 0 0 1px rgba(var(--glow),0),0 0 0 rgba(var(--glow),0)}}
   .landed{animation:land .6s cubic-bezier(.22,1,.36,1),landGlow 1.3s ease-out}
+  /* closing: the page shrinks into the ✕ button as a circle (iris), its edge lit by a red ring */
+  .iris-ring{position:fixed;z-index:120;border-radius:50%;pointer-events:none;will-change:transform,opacity;
+    box-shadow:0 0 0 2px rgba(var(--glow),.9),0 0 60px 12px rgba(var(--glow),.45),inset 0 0 50px rgba(var(--glow),.35)}
 
   .js .reveal,.js .reveal-card,.js .reveal-why{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
   .js .reveal.in,.js .reveal-card.in,.js .reveal-why.in{opacity:1;transform:none}
@@ -1620,27 +1623,34 @@
     heroIntro();
   }
 
-  // ---------- Closing = the opening in reverse: the text drops away, the product flies back into its card,
-  //            the page folds into that card, and the card lands with a little bounce and a red glow ----------
+  // ---------- Closing = iris: the page shrinks as a circle into its ✕ button with a red ring on the edge,
+  //            then the card it was opened from glows red. Works the same wherever the page is scrolled. ----------
   const onScreen = r => r && r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
-  function flyBack(fromImg, toImg, dur) {
-    const fr = fromImg && fromImg.getBoundingClientRect(), tr = toImg && toImg.getBoundingClientRect();
-    if (!onScreen(fr) || !onScreen(tr) || !fromImg.complete || !fromImg.naturalWidth) return false;
-    const fly = new Image();
-    fly.src = fromImg.currentSrc || fromImg.src;
-    fly.className = "p-fly";
-    Object.assign(fly.style, { left: fr.left + "px", top: fr.top + "px", width: fr.width + "px", height: fr.height + "px" });
-    document.body.append(fly);
-    fromImg.style.visibility = "hidden";
-    toImg.style.opacity = 0;
-    const dx = tr.left + tr.width / 2 - (fr.left + fr.width / 2), dy = tr.top + tr.height / 2 - (fr.top + fr.height / 2);
-    const s = Math.min(tr.width / fr.width, tr.height / fr.height);
-    // long bars (the speaker) only tilt a little, like on the way in
-    const tilt = fr.width > fr.height * 2 ? 3 : 12;
-    animate(fly, { transform: ["none", `translate(${dx * 0.45}px, ${dy * 0.45 - 60}px) scale(${(1 + s) / 2}) rotate(${tilt}deg)`, `translate(${dx}px, ${dy}px) scale(${s}) rotate(0deg)`] },
-      { duration: dur, ease: [0.65, 0, 0.35, 1] });
-    setTimeout(() => { toImg.style.opacity = ""; fly.remove(); fromImg.style.visibility = ""; }, dur * 1000 + 30);
-    return true;
+  // which button the circle closes into: the one that was pressed (✕ or ←); going back (browser / phone back
+  // button, swipe) closes into ←; otherwise ✕
+  let irisFrom = null, irisBack = false;
+  ["phBack", "phClose", "pBack", "pClose"].forEach(id => {
+    const b = $(id);
+    b.addEventListener("pointerdown", () => { irisFrom = b; });
+    b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") irisFrom = b; });
+  });
+  function irisClose(el, btn, after) {
+    const back = el.querySelector(".p-back");
+    if (irisFrom && el.contains(irisFrom)) btn = irisFrom;
+    else if (irisBack && back) btn = back;
+    irisFrom = null; irisBack = false;
+    const b = btn.getBoundingClientRect();
+    const x = b.left + b.width / 2, y = b.top + b.height / 2;
+    // the circle starts big enough to cover the farthest corner of the screen
+    const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const ring = document.createElement("div");
+    ring.className = "iris-ring";
+    Object.assign(ring.style, { left: x - R + "px", top: y - R + "px", width: 2 * R + "px", height: 2 * R + "px" });
+    document.body.append(ring);
+    const opts = { duration: 0.6, ease: [0.7, 0, 0.3, 1] };
+    animate(el, { clipPath: [`circle(${R}px at ${x}px ${y}px)`, `circle(0px at ${x}px ${y}px)`] }, opts);
+    animate(ring, { transform: ["scale(1)", "scale(0)"], opacity: [1, 1, 0] }, opts);
+    setTimeout(() => { ring.remove(); after(); }, 620);
   }
   function land(card) {
     if (!card || !onScreen(card.getBoundingClientRect())) return;
@@ -1649,10 +1659,6 @@
     card.classList.add("landed");
     setTimeout(() => card.classList.remove("landed"), 1400);
   }
-  // text that faded out on closing comes back for the next opening
-  const unfade = sel => document.querySelectorAll(sel).forEach(el => { el.style.opacity = ""; el.style.transform = ""; });
-
-  const P_FADE = "#panel .p-in, #pTitle, #pWord, #pSubTitle";
   function closePanel(after) {
     if (!panel.classList.contains("open") || closing) return;
     closing = true;
@@ -1661,25 +1667,13 @@
       panel.classList.remove("open", "anim");
       panel.style.clipPath = "";
       floatAnim && floatAnim.stop();
-      unfade(P_FADE);
       lockScroll(false);
       current = null; closing = false;
       land(card);
       after && after();
     };
     if (reduce) return done();
-    floatAnim && floatAnim.stop();
-    // 1) the models and the text drop away
-    animate([...pGrid.children], { opacity: 0, y: 30 }, { duration: 0.25 });
-    animate(P_FADE, { opacity: 0, y: 24 }, { duration: 0.28, ease: "easeIn" });
-    // 2) the category picture flies back into its card
-    if (!flyBack(pHeroImg, card && card.querySelector(".img img"), 0.75)) animate(pHeroImg, { opacity: 0, scale: 0.9 }, { duration: 0.3 });
-    // 3) the page folds into the card
-    let r = card && card.getBoundingClientRect();
-    if (!onScreen(r)) r = { top: innerHeight / 2, left: innerWidth / 2, right: innerWidth / 2, bottom: innerHeight / 2 };
-    const to = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 30px)`;
-    animate(panel, { clipPath: ["inset(0px 0px 0px 0px round 0px)", to] }, { duration: 0.75, delay: 0.12, ease: [0.76, 0, 0.24, 1] });
-    setTimeout(done, 900);
+    irisClose(panel, $("pClose"), done);
   }
 
   function switchTo(key) {
@@ -1897,29 +1891,19 @@
     if (phIO) phPanel.querySelectorAll(".ph-feat, .ph-extras > div, .ph-cta").forEach(el => { el.style.opacity = 0; phIO.observe(el); });
   }
 
-  const PH_FADE = "#phPanel .ph-in, #phTitle, #phBody, #phViews, #phWord";
   function phClose(after) {
     if (!phPanel.classList.contains("open")) return;
     const card = phCard;
     const done = () => {
       phPanel.classList.remove("open");
       phPanel.style.clipPath = "";
-      unfade(PH_FADE);
-      $("phImg").style.opacity = "";
       // an accessory page sits on top of its category panel, which keeps the page locked
       if (!panel.classList.contains("open")) lockScroll(false);
       land(card);
       after && after();
     };
     if (reduce) return done();
-    // 1) the text and the feature cards drop away
-    animate(PH_FADE, { opacity: 0, y: 30 }, { duration: 0.28, ease: "easeIn" });
-    // 2) the phone / product flies back into its card (a phone card's stage, or a model card in a category)
-    if (!flyBack($("phImg"), card && card.querySelector(".stage img, .pimg img"), 0.75)) animate("#phImg", { opacity: 0, scale: 0.9 }, { duration: 0.3 });
-    // 3) the page folds into the card
-    const to = insetOf(cardRect(card));
-    animate(phPanel, { clipPath: ["inset(0px 0px 0px 0px round 0px)", to] }, { duration: 0.75, delay: 0.12, ease: [0.76, 0, 0.24, 1] });
-    setTimeout(done, 900);
+    irisClose(phPanel, $("phClose"), done);
   }
   // where a detail page goes back to: its category page if that is open underneath, otherwise home
   const behindPath = () => panel.classList.contains("open") && current ? catPath(current) : "/";
@@ -2034,7 +2018,7 @@
       phPushed = false; phClose(); setTitle(CATS[r.key].title);
     }
   }
-  addEventListener("popstate", () => showRoute(false));
+  addEventListener("popstate", () => { irisBack = true; showRoute(false); irisBack = false; });
   // product links (footer, lists) open in place instead of reloading the page
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href^="/products/"]');
