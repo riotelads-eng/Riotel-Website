@@ -1,4 +1,4 @@
-param([string]$url = "http://localhost:8080/", [string]$out = "$env:TEMP\riotel_shot.png", [int]$w = 1440, [int]$h = 1600, [string]$js = "")
+param([string]$url = "http://localhost:8091/", [string]$out = "$env:TEMP\riotel_shot.png", [int]$w = 1440, [int]$h = 1600, [string]$js = "")
 # Screenshot a page of the locally served site with headless Edge (reduced motion, so the end state shows),
 # and print the page title. A JS error replaces the title with "ERR: ...".
 # -js runs extra code ~0.5 s after load (e.g. click something).
