@@ -1626,7 +1626,19 @@
   // ---------- Closing = iris: the page shrinks as a circle into its ✕ button with a red ring on the edge,
   //            then the card it was opened from glows red. Works the same wherever the page is scrolled. ----------
   const onScreen = r => r && r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  // which button the circle closes into: the one that was pressed (✕ or ←); going back (browser / phone back
+  // button, swipe) closes into ←; otherwise ✕
+  let irisFrom = null, irisBack = false;
+  ["phBack", "phClose", "pBack", "pClose"].forEach(id => {
+    const b = $(id);
+    b.addEventListener("pointerdown", () => { irisFrom = b; });
+    b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") irisFrom = b; });
+  });
   function irisClose(el, btn, after) {
+    const back = el.querySelector(".p-back");
+    if (irisFrom && el.contains(irisFrom)) btn = irisFrom;
+    else if (irisBack && back) btn = back;
+    irisFrom = null; irisBack = false;
     const b = btn.getBoundingClientRect();
     const x = b.left + b.width / 2, y = b.top + b.height / 2;
     // the circle starts big enough to cover the farthest corner of the screen
@@ -2006,7 +2018,7 @@
       phPushed = false; phClose(); setTitle(CATS[r.key].title);
     }
   }
-  addEventListener("popstate", () => showRoute(false));
+  addEventListener("popstate", () => { irisBack = true; showRoute(false); irisBack = false; });
   // product links (footer, lists) open in place instead of reloading the page
   document.addEventListener("click", e => {
     const a = e.target.closest('a[href^="/products/"]');
