@@ -24,7 +24,7 @@ PAGE = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{{--bg:#07080c;--card:#11141d;--line:rgba(255,255,255,.08);--text:#f3f4f7;--muted:#9aa1b2;--accent:#ff3b4e;--accent2:#d4142f}}
+  :root{{--bg:#09070a;--card:#11141d;--line:rgba(255,255,255,.08);--text:#f3f4f7;--muted:#9aa1b2;--accent:#ff3b4e;--accent2:#d4142f}}
   *{{box-sizing:border-box;margin:0;padding:0}}
   body{{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.7}}
   a{{color:inherit}}

@@ -80,7 +80,7 @@ const CATS = {
             .map(([n, s]) => one("chargers", n, s)),
   },
   earbuds: {
-    title: "Earbuds", one: "Earbuds", word: "BUDS", c: "#7a5cff", hero: "/assets/earbuds.webp",
+    title: "Earbuds", one: "Earbuds", word: "BUDS", c: "#ff4f6d", hero: "/assets/earbuds.webp",
     lead: "True wireless sound that fits your day. Pick the pair that suits your style.",
     items: [
       one("earbuds", "HW 20 Pro", "hw_20_pro"),
@@ -116,18 +116,18 @@ const CATS = {
     ],
   },
   neckbands: {
-    title: "Neckbands", one: "Neckband", word: "BAND", c: "#ff3b4e", hero: "/assets/neckband.webp",
+    title: "Neckbands", one: "Neckband", word: "BAND", c: "#d6163a", hero: "/assets/neckband.webp",
     lead: "All-day music and calls with a light, comfortable fit around your neck.",
     items: [["HB 03","hb_03"],["HB 06","hb_06"],["HB 18","hb_18"],["HB 50","hb_50"],["HB 53","hb_53"],["HB 55","hb_55"],["HB 56","hb_56"]]
             .map(([n, s]) => one("neckbands", n, s)),
   },
   headphones: {
-    title: "Headphones", one: "Headphone", word: "SOUND", c: "#2fb8a0", hero: "/assets/headphone.webp",
+    title: "Headphones", one: "Headphone", word: "SOUND", c: "#ff5a5f", hero: "/assets/headphone.webp",
     lead: "Big sound and soft cushions for long listening sessions.",
     items: [one("headphones", "HD 88", "hd_88")],
   },
   speakers: {
-    title: "Speakers", one: "Speaker", word: "BASS", c: "#1aa0d8", hero: "/assets/speaker.webp",
+    title: "Speakers", one: "Speaker", word: "BASS", c: "#e8213b", hero: "/assets/speaker.webp",
     lead: "Room-filling sound with deep bass for music, movies and more.",
     items: [{ n: "HS35", v: [["", "/assets/speaker.webp"]] }],
   },

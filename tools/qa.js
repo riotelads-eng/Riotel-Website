@@ -37,6 +37,8 @@ for (const f of pages) {
     if (m[1].startsWith("//") || m[1].includes("${")) continue;   // template strings in the page scripts
     if (!exists(m[1])) warn(rel, `broken link/image ${m[1]}`);
   }
+  // text saved with the wrong encoding shows up as Â· â€” â† etc.
+  if (/Â·|Â |â€|â†|Ã©/.test(h)) warn(rel, "broken characters (file saved with the wrong encoding)");
   // paths inside the page scripts' template strings, e.g. `/assets/phones/${key}.webp` are checked through the data below
   if (rel === "/404.html") continue;
   const title = (h.match(/<title>([^<]*)<\/title>/) || [])[1];
