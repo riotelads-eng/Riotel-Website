@@ -42,7 +42,11 @@ http.createServer((req, res) => {
       ((m => m ? `<style>body>*:not(#${m[1]}){display:none!important}</style>` : "")(req.url.match(/[?&]debug=only:([\w-]+)/))) +
       // ?debug=flow → run the click-through test (tools/flow_test.js) after load
       (/[?&]debug=flow\b/.test(req.url) ? `<script>addEventListener('load',()=>{${fs.readFileSync(path.join(__dirname, "flow_test.js"), "utf8")}})</script>` : "");
-    return res.end(fs.readFileSync(file, "utf8").replace("<head>", "<head>" + hook));
+    // &css=A_ruby → try a colour style from tools/variants/ without changing the site (added last, so it wins)
+    const v = (req.url.match(/[?&]css=([\w-]+)/) || [])[1];
+    const vf = v && path.join(__dirname, "variants", v + ".css");
+    const tail = vf && fs.existsSync(vf) ? `<style>${fs.readFileSync(vf, "utf8")}</style>` : "";
+    return res.end(fs.readFileSync(file, "utf8").replace("<head>", "<head>" + hook).replace("</head>", tail + "</head>"));
   }
   fs.createReadStream(file).pipe(res);
 }).listen(port, () => console.log(`Serving ${root} on http://localhost:${port}`));
