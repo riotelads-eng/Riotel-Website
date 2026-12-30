@@ -1,4 +1,6 @@
 dist/
+dist.tmp/
+dist.old/
 node_modules/
 .env
 *.log

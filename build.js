@@ -12,7 +12,10 @@ const path = require("path");
 const D = require("./src/assets/js/data.js");
 
 const SRC = path.join(__dirname, "src");
-const OUT = path.join(__dirname, "dist");
+// the site is written to dist.tmp first and swapped in at the end, so a local server showing dist/
+// never serves a half-empty folder while a build runs
+const FINAL = path.join(__dirname, "dist");
+const OUT = path.join(__dirname, "dist.tmp");
 // Netlify sets URL to the site's main address (the test .netlify.app address now, https://riotel.in once
 // the domain is added), so canonical links and preview images always point at the site being served.
 const SITE_URL = (process.env.SITE_URL || process.env.URL || D.SITE.url).replace(/\/+$/, "");
@@ -289,5 +292,13 @@ ${urls.map(u => `  <url><loc>${abs(u)}</loc><lastmod>${today}</lastmod></url>`).
 write("robots.txt", ALLOW_INDEX
   ? `User-agent: *\nAllow: /\n\nSitemap: ${abs("/sitemap.xml")}\n`
   : `# Test build: keep search engines out until launch (build with ALLOW_INDEX=true)\nUser-agent: *\nDisallow: /\n`);
+
+// swap the new build in (a file being served can briefly block a rename on Windows, so retry a few times)
+const OLD = path.join(__dirname, "dist.old");
+const retry = fn => { for (let i = 0; ; i++) { try { return fn(); } catch (e) { if (i >= 20) throw e; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100); } } };
+fs.rmSync(OLD, { recursive: true, force: true });
+if (fs.existsSync(FINAL)) retry(() => fs.renameSync(FINAL, OLD));
+retry(() => fs.renameSync(OUT, FINAL));
+fs.rmSync(OLD, { recursive: true, force: true, maxRetries: 5 });
 
 console.log(`Built ${pages.length} pages + policies, sitemap (${urls.length} URLs), robots (${ALLOW_INDEX ? "LIVE: indexing allowed" : "test: noindex"}) → dist/`);
