@@ -451,6 +451,37 @@
   .faq-list .ans a{color:var(--text);text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:3px}
   .faq-list .ans a:hover{text-decoration-color:var(--accent)}
   @media (max-width:620px){.faq-list summary{padding:18px 18px}.faq-list .ans{padding:0 18px 18px}}
+  /* ===== Riotel red atmosphere: warm black base, red / wine light behind every section, the poster "Red Diagonal",
+     no blue. Layout and animations are untouched; delete this block to get the previous look back. ===== */
+  :root{--bg:#09070a;--bg2:#0f090c;--card:#151014;--line:rgba(255,130,140,.09)}
+  .orb.b{background:#8a0c24;opacity:.4}
+  /* the Red Diagonal band (as on the phone posters), soft and blurred so it reads as light, not a shape */
+  .hero-bg::before,.p-bg::before{content:"";position:absolute;pointer-events:none;
+    background:linear-gradient(100deg,transparent 0%,rgba(120,8,28,.35) 22%,rgba(214,20,47,.55) 44%,rgba(255,59,78,.5) 56%,rgba(110,8,26,.35) 78%,transparent 100%);
+    transform:skewY(-16deg);filter:blur(38px)}
+  .hero-bg::before{right:-14%;top:14%;width:74%;height:52%}
+  .p-bg::before{right:-16%;top:6%;width:70%;height:46%;opacity:.8}
+  /* phones: the screen is narrow, so the band is lighter and the text keeps its contrast */
+  @media (max-width:760px){.hero-bg::before{opacity:.55;right:-40%;width:130%;top:40%;height:34%}.p-bg::before{opacity:.55}}
+  /* soft red light behind each section, in a different spot each time, so scrolling feels lit in Riotel red */
+  #phones,.why2,.acc-section,.faq,#partner{position:relative;isolation:isolate}
+  #phones::before,.why2::before,.acc-section::before,.faq::before,#partner::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+  #phones::before{background:radial-gradient(720px 480px at 94% 6%,rgba(200,16,46,.17),transparent 70%),radial-gradient(620px 420px at 0% 88%,rgba(120,8,28,.15),transparent 70%)}
+  .why2::before{background:radial-gradient(760px 520px at 8% 30%,rgba(200,16,46,.15),transparent 70%)}
+  .acc-section::before{background:radial-gradient(900px 420px at 50% 0%,rgba(214,20,47,.16),transparent 72%)}
+  .faq::before{background:radial-gradient(700px 520px at 100% 45%,rgba(200,16,46,.14),transparent 70%)}
+  #partner::before{background:radial-gradient(800px 560px at 0% 100%,rgba(120,8,28,.18),transparent 70%)}
+  .ab-bg .orb.a{opacity:.32}
+  /* partner box: a full deep-red card */
+  .cta{background:linear-gradient(135deg,#46081a 0%,#24060e 42%,#11080b 100%);border-color:rgba(255,59,78,.22)}
+  .cta .orb.a{background:#ff3b4e;opacity:.5}.cta .orb.b{background:#9e0b2b;opacity:.5}
+  /* footer: red light rising from the bottom, the big RIOTEL glows red */
+  footer{background:radial-gradient(1100px 380px at 50% 112%,rgba(214,20,47,.24),transparent 70%)}
+  .fbig span{background:linear-gradient(180deg,rgba(255,90,104,.34),rgba(255,59,78,.02))}
+  .marquee{background:linear-gradient(90deg,#0f090c,#1a0a10 50%,#0f090c)}
+  /* a fine film grain over everything: the premium print look of the posters */
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   footer .fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr 1fr;align-items:start;gap:30px}
   .fcols h4{font:600 13px Sora;letter-spacing:.14em;text-transform:uppercase;color:var(--text);margin-bottom:16px}
   .fcols a,.fcols span{display:block;margin-bottom:10px;line-height:1.6}
@@ -756,7 +787,7 @@
       <h3>Up to 2500 mAh</h3>
       <p>Big batteries that keep going.</p>
     </div>
-    <div class="bx reveal" style="--c:#7a5cff">
+    <div class="bx reveal" style="--c:#c8102e">
       <small>Easy to use</small>
       <div class="bx-glyph" id="bxGlyph"><span>अ</span><span>A</span></div>
       <h3>Multi Language Support</h3>
@@ -785,16 +816,16 @@
       <div class="acc-card" style="--c:#e0263a" data-cat="cables" role="button" tabindex="0" aria-label="View all data cables"><div class="glow"></div><span class="bgword">CABLE</span>
         <div class="img"><img src="/assets/cable.webp" alt="Data cable"></div>
         <div class="meta"><div><div class="cat">Data Cables</div><h3>Braided Cables</h3></div><span class="arrow">→</span></div></div>
-      <div class="acc-card" style="--c:#7a5cff" data-cat="earbuds" role="button" tabindex="0" aria-label="View all earbuds"><div class="glow"></div><span class="bgword">BUDS</span>
+      <div class="acc-card" style="--c:#ff4f6d" data-cat="earbuds" role="button" tabindex="0" aria-label="View all earbuds"><div class="glow"></div><span class="bgword">BUDS</span>
         <div class="img"><img src="/assets/earbuds.webp" alt="Earbuds"></div>
         <div class="meta"><div><div class="cat">Earbuds</div><h3>True Wireless</h3></div><span class="arrow">→</span></div></div>
-      <div class="acc-card" style="--c:#ff3b4e" data-cat="neckbands" role="button" tabindex="0" aria-label="View all neckbands"><div class="glow"></div><span class="bgword">BAND</span>
+      <div class="acc-card" style="--c:#d6163a" data-cat="neckbands" role="button" tabindex="0" aria-label="View all neckbands"><div class="glow"></div><span class="bgword">BAND</span>
         <div class="img"><img src="/assets/neckband.webp" alt="Neckband"></div>
         <div class="meta"><div><div class="cat">Neckbands</div><h3>Wireless Neckbands</h3></div><span class="arrow">→</span></div></div>
-      <div class="acc-card" style="--c:#2fb8a0" data-cat="headphones" role="button" tabindex="0" aria-label="View all headphones"><div class="glow"></div><span class="bgword">SOUND</span>
+      <div class="acc-card" style="--c:#ff5a5f" data-cat="headphones" role="button" tabindex="0" aria-label="View all headphones"><div class="glow"></div><span class="bgword">SOUND</span>
         <div class="img"><img src="/assets/headphone.webp" alt="Headphone"></div>
         <div class="meta"><div><div class="cat">Headphones</div><h3>Over-Ear Headphones</h3></div><span class="arrow">→</span></div></div>
-      <div class="acc-card" style="--c:#1aa0d8" data-cat="speakers" role="button" tabindex="0" aria-label="View all speakers"><div class="glow"></div><span class="bgword">BASS</span>
+      <div class="acc-card" style="--c:#e8213b" data-cat="speakers" role="button" tabindex="0" aria-label="View all speakers"><div class="glow"></div><span class="bgword">BASS</span>
         <div class="img"><img src="/assets/speaker.webp" alt="Speaker"></div>
         <div class="meta"><div><div class="cat">Speakers</div><h3>Soundbars</h3></div><span class="arrow">→</span></div></div>
     </div>
